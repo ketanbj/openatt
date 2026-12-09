@@ -1,6 +1,8 @@
 # RFC: Tactile evidence across a context-bound handoff
 
-Status: proposed conformance extension, not implemented. 2026-12-08.
+Status: implemented as an experimental version 2 conformance extension. 2026-12-08.
+
+See [the implementation and conformance guide](handoff.md).
 
 ## Motivation
 

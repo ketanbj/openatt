@@ -4,6 +4,8 @@
 |---|---|---|
 | [trace.py](../src/openatt/trace.py) | `read_csv`, `analyze`, `validate_pattern`; bounded integer units, contact segmentation and quality checks; `simulate` generates test data | `tests/test_tactile.py` |
 | [protocol.py](../src/openatt/protocol.py) | `respond` signs the challenge/trace; `appraise` independently checks resource, profile and pattern | `tests/test_tactile.py`; shared core tests |
+| [handoff.py](../src/openatt/handoff.py) | Version 2 full-challenge tactile signing for shared conjunctions; reuses unchanged tactile appraisal | `tests/test_tactile_handoff.py` |
+| [benchmark_handoff.py](../scripts/benchmark_handoff.py) | Separate generated trace size, appraisal/signing costs and acquisition accounting | Fresh ignored `output/` report |
 | [cli.py](../src/openatt/cli.py) | Local demo and unauthenticated CSV inspection | `make demo` |
 | [workflow.py](../examples/workflow.py) | SDK example with separate controller and owner keys | Run `python examples/workflow.py` |
 | [public fixture](../examples/fixtures/README.md) | Generated CSV, signed report and public verification key | `tests/test_tactile_fixture.py` |

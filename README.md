@@ -13,7 +13,9 @@ owner grant supplies permission; contact itself cannot approve the action.
 
 Bounded CSV acquisition, integer force/time processing, contact segmentation,
 challenge-pattern appraisal, signed controller reports and shared permission/local
-receipt enforcement.
+receipt enforcement. An opt-in [version 2 handoff](docs/handoff.md) binds tactile
+and sight evidence to one verifier-selected profile and separate owner grant,
+with atomic consumption into one local receipt.
 The prototype ends by writing a **local receipt**: a database record of an
 accepted request. Remote business actions and actuators need their own
 participating effect boundary.

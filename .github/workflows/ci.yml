@@ -15,18 +15,24 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: ketanbj/open-modality-trust
-          ref: 6d62086848c0bfefd4c23cade252249670b21110
+          ref: 3f416076bd28ee8f968a8bca9a3e5241302dc8d9
           path: _shared
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: ketanbj/openast
+          ref: d30e6c05c8b95f223fb19ea44b00895de1577033
+          path: _sight
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: ${{ matrix.python }}
-      - run: python -m pip install -e _shared/core -e '.[benchmark]' pytest ruff build
+      - run: python -m pip install -e _shared/core -e _sight -e '.[benchmark]' pytest ruff build
       - run: python scripts/check_docs.py
       - run: ruff check src tests scripts examples
       - run: ruff format --check src tests scripts examples
       - run: pytest -q
       - run: python -m openatt demo --output output/ci-demo
       - run: python scripts/benchmark.py --trials 2 --output output/ci-benchmark.json
+      - run: python scripts/benchmark_handoff.py --trials 2 --output output/ci-handoff.json
       - run: python scripts/verify_evidence.py
       - run: python -m build
       - name: Verify installed wheel outside source checkout
