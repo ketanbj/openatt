@@ -39,6 +39,9 @@ The SQLite write lock is the reference linearization boundary. Current grant and
 issuer revocation, expiry, challenge/grant consumption and local receipt insertion
 are checked in one transaction. After restart, consumed state remains unavailable.
 No remote callback, payment, lock or robot movement is included in that guarantee.
+The opt-in [context-bound conjunction](handoff.md) binds separate sight and tactile
+legs to a verifier-selected profile and consumes both with one owner grant in the
+shared transaction. It preserves each modality's separate guarantees and assumptions.
 Replay-state cleanup, account enrollment, clock synchronization and deployment
 hardening remain work for production integration.
 
